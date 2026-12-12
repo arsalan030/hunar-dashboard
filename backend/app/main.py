@@ -8,6 +8,7 @@ Every endpoint takes the same filters: date_from, date_to and company_ids
 """
 from __future__ import annotations
 
+import logging
 import secrets
 from datetime import date
 from functools import lru_cache
@@ -22,9 +23,22 @@ from .cache import TTLCache
 from .demo import DemoProvider
 from .mapping import Mapping
 from .query import Q
-from .settings import ROOT, get_settings
+from .settings import ENV_FILE, ROOT, SHELL_OVERRIDES, get_settings
 
 settings = get_settings()
+log = logging.getLogger("uvicorn.error")
+log.info("THF dashboard: DATA_MODE=%s, .env %s (%s)", settings.data_mode,
+         "loaded from" if ENV_FILE.exists() else "NOT FOUND at", ENV_FILE)
+if SHELL_OVERRIDES:
+    log.warning("These .env values are overridden by shell environment variables: %s",
+                ", ".join(sorted(set(SHELL_OVERRIDES))))
+if settings.data_mode == "live":
+    _missing = [k for k, v in {"ODOO_URL": settings.odoo_url, "ODOO_DB": settings.odoo_db,
+                               "ODOO_LOGIN": settings.odoo_login, "ODOO_API_KEY": settings.odoo_api_key}.items() if not v]
+    if _missing:
+        log.error("Live mode is missing: %s", ", ".join(_missing))
+    else:
+        log.info("Live Odoo (read-only): %s, db %s", settings.odoo_url, settings.odoo_db)
 security = HTTPBasic(auto_error=False)
 DRILL_KINDS = {"accounts", "lines", "students", "invoices", "donations", "orders", "approvals", "open_items"}
 RESERVED = {"date_from", "date_to", "company_ids", "offset", "limit", "search"}

@@ -60,6 +60,10 @@ Demo mode shows the deck's sample figures with a "Demo data" badge, so the layou
    HEAD_OFFICE_COMPANY_ID=<res.company id of Head Office>
    ```
 4. Check the connection and models: `python scripts/check_odoo.py`
+5. **Restart uvicorn** after any change to `.env`. Settings are read once at startup and
+   `--reload` only watches `.py` files, so an already running server keeps showing demo data.
+   The first log lines show which mode was loaded, e.g.
+   `THF dashboard: DATA_MODE=live, .env loaded from .../hunar-dashboard/.env`.
 5. Start the app and open `/api/mapping/unmapped` to see which income and expense accounts still need mapping.
 
 ## Account and donor mapping

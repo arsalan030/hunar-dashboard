@@ -7,8 +7,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+ENV_FILE = ROOT / ".env"
+# Keys that were already set in the shell before .env was read. Shell values win
+# over .env, which is a common reason for "I set DATA_MODE=live but see demo data".
+SHELL_OVERRIDES: list[str] = []
+
+
 def _load_dotenv() -> None:
-    env = ROOT / ".env"
+    env = ENV_FILE
     if not env.exists():
         return
     for line in env.read_text().splitlines():
@@ -16,7 +22,10 @@ def _load_dotenv() -> None:
         if not line or line.startswith("#") or "=" not in line:
             continue
         key, _, value = line.partition("=")
-        os.environ.setdefault(key.strip(), value.strip())
+        key, value = key.strip(), value.strip().strip('"').strip("'")
+        if key in os.environ:
+            SHELL_OVERRIDES.append(key)
+        os.environ.setdefault(key, value)
 
 
 _load_dotenv()
