@@ -15,6 +15,19 @@ The pages follow the deck *Hunar Foundation Management Dashboard (Draft 29-10-20
 
 Institutes are Odoo companies (`res.company`), and Head Office is the company set in `HEAD_OFFICE_COMPANY_ID`.
 
+## What the dashboard shows
+
+- **Filters on every page:** period presets (fiscal year to date, last fiscal year, quarter, month, last 12 months, custom), an institute picker grouped by region (plus Head Office), and a compare-to-previous-period toggle. Filters live in the URL, so a view can be bookmarked or shared.
+- **Overview (CEO view):** KPI tiles with change vs the previous period and target status, monthly income vs spend, a "Needs attention" list (recovery below target, empty seats, deficits, over-budget lines, overdue receivables, approvals waiting, low cash runway) and a sortable institutes table.
+- **Students & fees, Fundraising & income, Spending & purchases, Institutes.**
+- **Accounting:** profit and loss by account vs the previous period, balance sheet, cash and bank (in/out by month, balances by account), receivables and payables aging, budget vs actual (Odoo budgets).
+- **Action items:** approval queues (bills, payments, salary approvals, POs, purchase requests), overdue receivables, over-budget lines, institutes below the recovery target.
+- **Data check:** income and expense accounts not yet mapped in `config/mapping.yaml`.
+- **Click-through everywhere:** tiles, bars, months, table rows and cells open a records drawer with search, paging, CSV download and an "Open in Odoo" link per record. Rows such as accounts drill further into journal items.
+- **Settings (gear icon):** targets, alert thresholds, which overview tiles show, light/dark theme, compact or full rupee amounts. Saved per browser; organisation defaults are in `config/dashboard.yaml`.
+
+To fill the mapping from real data, run `python scripts/profile_odoo.py` (read-only). It writes a Markdown report of the chart of accounts with balances and current bucket, journals, partner tags, donation types and record counts.
+
 ## Read-only by design
 
 - `backend/app/odoo_client.py` sends only `search_read`, `read_group`, `read`, `search`, `search_count`, `fields_get` and `name_search`. Any other method raises `WriteBlockedError` before a request is made, and a test checks this.

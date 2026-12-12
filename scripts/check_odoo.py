@@ -25,6 +25,8 @@ NEEDED = {
     "res.partner": ["country_code", "is_company", "category_id"],
     "purchase.order": ["amount_total", "date_approve", "state"],
     "hr.employee": ["company_id"],
+    "crossovered.budget.lines": ["planned_amount", "practical_amount", "general_budget_id"],
+    "purchase.request": ["state"],
 }
 
 

@@ -1,0 +1,13 @@
+# Dashboard defaults shown to every user. Each user can still change targets and
+# hide tiles in the Settings panel (saved in their browser).
+targets:
+  fill_rate: 0.85            # enrolled / seats
+  recovery: 0.85             # fees collected / billed
+  salaries_share: 0.55       # salaries as a share of spend (lower is better)
+  runway_months: 12          # free cash / average monthly spend
+  surplus_margin: 0.05       # (income - spend) / income
+alerts:
+  approval_waiting_days: 7   # flag approvals untouched for longer than this
+  overdue_share: 0.30        # flag receivables when this share is overdue
+currency: PKR
+organisation: The Hunar Foundation
