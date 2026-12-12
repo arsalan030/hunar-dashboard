@@ -91,7 +91,7 @@
     legend(container, opts.track ? [{ name: opts.track.name, color: css("--track") }, ...series] : series);
     const W = Math.max(container.clientWidth, 360);
     const LW = opts.labelWidth || Math.min(230, W * 0.34);
-    const VW = opts.valueWidth || 96, rowH = opts.rowH || 26, barH = 14, top = 2;
+    const VW = opts.valueWidth || 96, rowH = opts.rowH || 34, barH = 20, top = 2;
     const H = top + rows.length * rowH;
     const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
     const total = (r) => series.reduce((a, s) => a + Math.max(r[s.key] || 0, 0), 0);
@@ -100,7 +100,7 @@
     const sx = (v) => (Math.max(v, 0) / max) * plotW;
     rows.forEach((r, i) => {
       const y = top + i * rowH + (rowH - barH) / 2;
-      const lab = el("text", { x: LW - 8, y: y + barH / 2 + 4, "text-anchor": "end" }, svg);
+      const lab = el("text", { x: LW - 8, y: y + barH / 2 + 5, "text-anchor": "end" }, svg);
       lab.textContent = trunc(r[opts.label], opts.maxLabel || 34);
       let tipText = r[opts.label];
       if (opts.track) {
@@ -127,7 +127,7 @@
       if (opts.extraTip) tipText += "\n" + opts.extraTip(r);
       if (opts.onClick) tipText += "\nClick to open records";
       const endX = LW + Math.max(sx(opts.track ? r[opts.track.key] || 0 : 0), x - LW) + 6;
-      const v = el("text", { x: endX, y: y + barH / 2 + 4, class: "val" }, svg);
+      const v = el("text", { x: endX, y: y + barH / 2 + 5, class: "val" }, svg);
       v.textContent = opts.endLabel ? opts.endLabel(r) : opts.fmt(total(r));
       const hit = el("rect", { x: 0, y: top + i * rowH, width: LW, height: rowH, fill: "transparent" }, svg);
       bind(hit, tipText, opts.onClick && (() => opts.onClick(r, null)));
@@ -146,7 +146,7 @@
     const series = resolve(opts.series);
     legend(container, series);
     const W = Math.max(container.clientWidth, 360);
-    const H = opts.height || 260, L = 62, B = opts.rotate ? 110 : 28, T = 10, R = 8;
+    const H = opts.height || 300, L = 74, B = opts.rotate ? 110 : 28, T = 10, R = 8;
     const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
     const vals = rows.flatMap((r) => series.map((s) => r[s.key] || 0));
     const hiRaw = Math.max(0, ...vals), loRaw = Math.min(0, ...vals);
@@ -196,7 +196,7 @@
     const series = resolve(opts.series);
     legend(container, series);
     const W = Math.max(container.clientWidth, 360);
-    const H = opts.height || 240, L = 62, B = 28, T = 12, R = 16;
+    const H = opts.height || 280, L = 74, B = 28, T = 12, R = 16;
     const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img" }, container);
     const vals = rows.flatMap((r) => series.map((s) => r[s.key] || 0));
     const hiRaw = Math.max(0, ...vals), loRaw = Math.min(0, ...vals);
@@ -217,8 +217,8 @@
     });
     series.forEach((s) => {
       const d = rows.map((r, i) => `${i ? "L" : "M"}${sx(i)},${sy(r[s.key] || 0)}`).join("");
-      el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
-      if (rows.length <= 24) rows.forEach((r, i) => el("circle", { cx: sx(i), cy: sy(r[s.key] || 0), r: 3, fill: s.color, stroke: css("--surface-1"), "stroke-width": 2 }, svg));
+      el("path", { d, fill: "none", stroke: s.color, "stroke-width": 3, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+      if (rows.length <= 24) rows.forEach((r, i) => el("circle", { cx: sx(i), cy: sy(r[s.key] || 0), r: 4.5, fill: s.color, stroke: css("--surface-1"), "stroke-width": 2 }, svg));
     });
     const cross = el("line", { y1: T, y2: T + plotH, stroke: css("--axis"), "stroke-dasharray": "3 3", visibility: "hidden" }, svg);
     const band = rows.length > 1 ? plotW / (rows.length - 1) : plotW;

@@ -11,7 +11,7 @@
     settings: {}, notes: new Set(), redraw: [],
   };
   const DEFAULT_SETTINGS = () => ({
-    theme: "auto", numbers: "compact", hidden: [],
+    theme: "light", numbers: "compact", hidden: [],
     targets: { fill_rate: 0.85, recovery: 0.85, salaries_share: 0.55, runway_months: 12, surplus_margin: 0.05,
                ...(state.config.targets || {}) },
     alerts: { approval_waiting_days: 7, overdue_share: 0.3, ...(state.config.alerts || {}) },
@@ -778,7 +778,7 @@
         <label>Flag approvals untouched for <input type="number" min="1" data-alerts="approval_waiting_days" value="${s.alerts.approval_waiting_days}"> days</label></div></fieldset>
       <fieldset><legend>Overview tiles</legend><div class="opts">${Object.entries(TILE_NAMES).map(([k, v]) => `<label>${esc(v)} <input type="checkbox" data-tile="${k}" ${s.hidden.includes(k) ? "" : "checked"}></label>`).join("")}</div></fieldset>
       <fieldset><legend>Display</legend><div class="opts">
-        <label>Theme <select id="set-theme"><option value="auto">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <label>Theme <select id="set-theme"><option value="light">Light (high visibility)</option><option value="auto">Match system</option><option value="dark">Dark</option></select></label>
         <label>Amounts <select id="set-num"><option value="compact">Crore / million</option><option value="full">Full rupees</option></select></label></div></fieldset>
       <p class="muted small">Settings are saved in this browser. Organisation-wide defaults live in config/dashboard.yaml on the server.</p>`;
     $("#set-theme").value = s.theme; $("#set-num").value = s.numbers;
