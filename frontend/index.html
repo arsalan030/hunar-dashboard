@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Hunar Foundation · Management Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">THE HUNAR FOUNDATION</div>
+      <div class="brand-sub">Management Dashboard</div>
+    </div>
+    <form id="period" class="filters" aria-label="Period">
+      <label>From <input type="date" name="date_from" required></label>
+      <label>To <input type="date" name="date_to" required></label>
+      <button type="submit">Apply</button>
+    </form>
+    <div id="mode" class="mode" hidden></div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="overview" aria-selected="true">At a glance</button>
+    <button role="tab" data-tab="students">Strength &amp; fees</button>
+    <button role="tab" data-tab="income">Income &amp; funds</button>
+    <button role="tab" data-tab="finance">Income vs expenses</button>
+    <button role="tab" data-tab="spend">Expenses &amp; purchases</button>
+    <button role="tab" data-tab="balance">Assets &amp; liabilities</button>
+  </nav>
+
+  <main>
+    <!-- At a glance -->
+    <section id="tab-overview" class="tab">
+      <h1>Where The Hunar Foundation stands</h1>
+      <p class="period-label"></p>
+      <div class="tiles" id="tiles"></div>
+      <div class="footline" id="footline"></div>
+    </section>
+
+    <!-- Strength & fees -->
+    <section id="tab-students" class="tab" hidden>
+      <h1>Strength, location wise</h1>
+      <div class="table-wrap"><table id="t-regions"></table></div>
+      <div class="card"><h2>Seats and enrolment by institute</h2><div id="c-strength"></div></div>
+      <h1>Fee collection</h1>
+      <p class="lead" id="fees-lead"></p>
+      <div class="grid2">
+        <div class="card"><h2>Institute wise</h2><div id="c-fees-inst"></div></div>
+        <div class="card"><h2>Lowest recovery</h2><div class="table-wrap"><table id="t-low-recovery"></table></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>Course wise</h2><div id="c-fees-course"></div></div>
+        <div class="card"><h2>Most pending</h2><div class="table-wrap"><table id="t-most-pending"></table></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>Pending receivables by amount slab</h2><div id="c-slabs"></div></div>
+        <div class="card"><h2>Slabs</h2><div class="table-wrap"><table id="t-slabs"></table></div></div>
+      </div>
+    </section>
+
+    <!-- Income -->
+    <section id="tab-income" class="tab" hidden>
+      <h1>Income by source</h1>
+      <p class="lead" id="income-lead"></p>
+      <div class="grid2">
+        <div class="card"><h2>Institutes vs Head Office</h2><div id="c-income"></div></div>
+        <div class="card"><h2>Head Office income</h2><div class="table-wrap"><table id="t-ho-income"></table></div></div>
+      </div>
+      <h1>Funds raised: national vs international</h1>
+      <div class="tiles small" id="funds-tiles"></div>
+      <div class="card"><h2>By donor type</h2><div id="c-funds"></div></div>
+    </section>
+
+    <!-- Finance -->
+    <section id="tab-finance" class="tab" hidden>
+      <h1>Overall income vs expenses</h1>
+      <div class="grid2">
+        <div class="card"><h2>Monthly</h2><div id="c-monthly"></div></div>
+        <div class="card"><h2>Net by month</h2><div class="table-wrap"><table id="t-monthly"></table></div></div>
+      </div>
+      <h1>Institute wise income vs expenses</h1>
+      <div class="card"><div id="c-inst-net"></div></div>
+      <h1>Institute trend, last 12 months</h1>
+      <label class="inline">Institute <select id="trend-inst"></select></label>
+      <div class="card"><div id="c-trend"></div></div>
+    </section>
+
+    <!-- Spend -->
+    <section id="tab-spend" class="tab" hidden>
+      <h1>Overall expenses</h1>
+      <div class="tiles small" id="exp-tiles"></div>
+      <div class="card"><h2>By category</h2><div id="c-expenses"></div></div>
+      <h1>Purchases, vendor wise</h1>
+      <p class="lead" id="vendor-lead"></p>
+      <div class="grid2">
+        <div class="card"><h2>Top vendors</h2><div id="c-vendors"></div></div>
+        <div class="card"><h2>Top 5 vendors</h2><div class="table-wrap"><table id="t-vendors"></table></div></div>
+      </div>
+    </section>
+
+    <!-- Balance -->
+    <section id="tab-balance" class="tab" hidden>
+      <h1>Assets &amp; liabilities</h1>
+      <div class="tiles small" id="bal-tiles"></div>
+      <div class="grid2">
+        <div class="card"><h2>Assets</h2><div class="table-wrap"><table id="t-assets"></table></div></div>
+        <div class="card"><h2>Liabilities</h2><div class="table-wrap"><table id="t-liabs"></table></div></div>
+      </div>
+    </section>
+
+    <details class="notes" id="notes" hidden><summary>Data notes</summary><ul></ul></details>
+  </main>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+</div>
+<script src="/static/charts.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

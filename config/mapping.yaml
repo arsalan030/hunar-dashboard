@@ -1,0 +1,126 @@
+# Account and donor mapping for the dashboard.
+#
+# Finance can edit this file without touching code. Each bucket lists account
+# code PREFIXES: "4100" matches 410010001, 410020007, ...  An account goes into
+# the FIRST bucket whose prefix matches (most specific prefixes first).
+# Accounts that match nothing are shown under the fallback bucket, and listed by
+# /api/mapping/unmapped so they can be assigned here.
+#
+# Codes below come from the custom reports in lcl_account_reports. Everything
+# marked TODO must be confirmed against the live chart of accounts.
+
+income_sources_fallback: Other income
+income_sources:
+  - name: Donations
+    prefixes: ["410010001"]          # Donation General report
+  - name: Zakat
+    prefixes: []                     # TODO: zakat income account(s)
+  - name: Student sponsorships
+    prefixes: ["410020007"]          # Sponsorship Details report
+  - name: Course fees
+    prefixes: []                     # TODO: tuition income (report uses 110040003, which looks like a receivable)
+  - name: Admission fees
+    prefixes: []                     # TODO
+  - name: Bank savings profit
+    prefixes: ["41007", "41008"]     # Bank Profit report (deposits, zakat bank)
+  - name: TDR & investments
+    prefixes: []                     # TODO
+  - name: Rental & other
+    prefixes: []                     # TODO
+
+expense_categories_fallback: Other expenses
+expense_categories:
+  # salary: true marks categories counted in the "salaries % of spend" KPI
+  - name: Faculty & staff salaries (Inst.)
+    prefixes: []                     # TODO
+    salary: true
+  - name: HO salaries & benefits (HO)
+    prefixes: []                     # TODO
+    salary: true
+  - name: Training consumables (Inst.)
+    prefixes: []
+  - name: Utilities & maintenance (Inst.)
+    prefixes: []
+  - name: Student stipends & transport (Inst.)
+    prefixes: []
+  - name: Equipment purchases (Inst.)
+    prefixes: []
+  - name: Admin, rent & utilities (HO)
+    prefixes: []
+  - name: Fundraising & donor care (HO)
+    prefixes: []
+  - name: IT, Odoo & systems (HO)
+    prefixes: []
+
+# Balance sheet lines. Use prefixes where you know them; otherwise account_types
+# (Odoo 17 account_type values) are used as a fallback.
+balance_sheet:
+  assets:
+    - name: Land & buildings
+      prefixes: []
+    - name: Workshop machinery & tools
+      prefixes: []
+    - name: IT equipment & labs
+      prefixes: []
+    - name: Vehicles
+      prefixes: []
+    - name: Furniture & fixtures
+      prefixes: []
+    - name: TDRs & savings certificates
+      prefixes: []
+      free_cash: true
+    - name: Bank & cash
+      account_types: [asset_cash]
+      free_cash: true
+    - name: Donor pledges receivable
+      prefixes: []                   # no pledge model in Odoo today
+    - name: Student fee receivables
+      prefixes: ["110040003"]
+    - name: Other fixed assets
+      account_types: [asset_fixed, asset_non_current]
+    - name: Other current assets
+      account_types: [asset_receivable, asset_current, asset_prepayments]
+  liabilities:
+    - name: Vendor payables
+      account_types: [liability_payable]
+    - name: Restricted funds unspent (zakat, grants)
+      prefixes: []
+      restricted: true
+    - name: Gratuity & provident fund
+      prefixes: []
+    - name: Accrued salaries
+      prefixes: []
+    - name: Security deposits
+      prefixes: []
+    - name: Other liabilities
+      account_types: [liability_current, liability_non_current, liability_credit_card]
+
+# Donor classification for "Funds raised". Uses res.partner tags (category_id)
+# by tag NAME. A donor whose country is not the home country counts as
+# international. Partners with no tag fall back to company/individual.
+donors:
+  home_country_code: PK
+  categories:
+    - name: Corporate donors
+      tags: ["Corporate"]
+    - name: Individual philanthropists
+      tags: ["Individual"]
+    - name: Zakat givers
+      tags: ["Zakat"]
+    - name: Government & TEVTA partners
+      tags: ["Government", "TEVTA"]
+    - name: Overseas Pakistanis
+      tags: ["Overseas"]
+    - name: International foundations
+      tags: ["Foundation"]
+    - name: International CSR
+      tags: ["CSR"]
+  untagged_company: Corporate donors
+  untagged_individual: Individual philanthropists
+
+# Students
+students:
+  # Graduates before Odoo records began; added to sms.graduation.record completions.
+  passouts_baseline: 55000         # TODO: confirm the real historical figure
+  # Institutes treated as "Karachi" for the 11 Karachi / 7 outstation split (match on company city)
+  home_city: Karachi

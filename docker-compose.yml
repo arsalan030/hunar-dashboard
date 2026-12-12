@@ -1,0 +1,10 @@
+services:
+  dashboard:
+    build: .
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      # edit config/mapping.yaml on the server without rebuilding
+      - ./config:/app/config:ro
+    restart: unless-stopped
